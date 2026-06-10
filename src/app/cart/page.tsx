@@ -65,12 +65,19 @@ export default function CartPage() {
               <span>Subtotal</span>
               <span className="text-blush-dark">{formatPrice(totalPrice())}</span>
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">Shipping calculated at checkout</p>
+            <p className="mt-2 text-sm text-muted-foreground">Shipping & taxes calculated at checkout</p>
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {["VISA", "MC", "AMEX", "PAYPAL"].map((m) => (
+                <span key={m} className="rounded border border-border px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+                  {m}
+                </span>
+              ))}
+            </div>
             <Link
               href="/checkout"
               onClick={() => trackEvent("begin_checkout", { currency: "USD", value: totalPrice() })}
             >
-              <Button className="mt-6 w-full" size="lg">
+              <Button className="mt-5 w-full" size="lg">
                 Proceed to Checkout
               </Button>
             </Link>

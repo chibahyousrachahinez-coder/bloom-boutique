@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 export function SplashScreen({ onComplete }: { onComplete: () => void }) {
@@ -49,9 +50,9 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
               initial={{ scale: 0.5, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="relative z-10 flex h-24 w-24 items-center justify-center rounded-full gradient-blush shadow-lg"
+              className="relative z-10 h-24 w-24 rounded-full overflow-hidden shadow-lg"
             >
-              <span className="font-serif text-4xl text-white">B</span>
+              <Image src="/logo.png" alt="Bloom Boutique" fill className="object-contain" />
             </motion.div>
           </div>
 

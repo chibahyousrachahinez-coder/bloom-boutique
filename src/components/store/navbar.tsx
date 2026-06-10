@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSession, signOut } from "next-auth/react";
+import NextImage from "next/image";
 import {
   ShoppingBag,
   Heart,
   User,
   Menu,
   X,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/store/cart-store";
@@ -36,10 +36,8 @@ export function Navbar() {
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full gradient-blush">
-              <Sparkles className="h-4 w-4 text-white" />
-            </div>
-            <span className="font-serif text-xl font-semibold gradient-text">
+            <NextImage src="/logo.png" alt="Bloom Boutique" width={40} height={40} className="rounded-full" />
+            <span className="font-serif text-xl font-semibold gradient-text hidden sm:block">
               Bloom Boutique
             </span>
           </Link>
@@ -91,8 +89,8 @@ export function Navbar() {
                     </Button>
                   </Link>
                 )}
-                <Link href="/profile">
-                  <Button variant="ghost" size="icon">
+                <Link href="/dashboard">
+                  <Button variant="ghost" size="icon" title="My Dashboard">
                     <User className="h-5 w-5" />
                   </Button>
                 </Link>
@@ -126,13 +124,31 @@ export function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="font-accent text-sm text-muted-foreground"
+                  className="font-accent text-sm text-muted-foreground hover:text-blush-dark"
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
                 </Link>
               ))}
-              {!session && (
+              <div className="my-1 border-t border-border" />
+              {session ? (
+                <>
+                  <Link href="/dashboard" className="font-accent text-sm text-muted-foreground hover:text-blush-dark" onClick={() => setMobileOpen(false)}>
+                    My Dashboard
+                  </Link>
+                  <Link href="/orders" className="font-accent text-sm text-muted-foreground hover:text-blush-dark" onClick={() => setMobileOpen(false)}>
+                    My Orders
+                  </Link>
+                  {session.user.role === "ADMIN" && (
+                    <Link href="/admin" className="font-accent text-sm text-muted-foreground hover:text-blush-dark" onClick={() => setMobileOpen(false)}>
+                      Admin Panel
+                    </Link>
+                  )}
+                  <Button variant="outline" size="sm" className="w-full mt-1" onClick={() => { signOut(); setMobileOpen(false); }}>
+                    Sign out
+                  </Button>
+                </>
+              ) : (
                 <Link href="/login" onClick={() => setMobileOpen(false)}>
                   <Button variant="outline" size="sm" className="w-full">
                     Sign in

@@ -31,6 +31,7 @@ export async function createCheckoutSession(
 
   const checkoutSession = await getStripe().checkout.sessions.create({
     mode: "payment",
+    payment_method_types: ["card", "paypal"],
     line_items: lineItems,
     success_url: `${process.env.NEXT_PUBLIC_APP_URL}/orders?success=true`,
     cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}/cart?cancelled=true`,

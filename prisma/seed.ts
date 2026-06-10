@@ -7,157 +7,138 @@ const categories = [
   {
     name: "Makeup",
     slug: "makeup",
-    image: "https://images.unsplash.com/photo-1596462502278-27bfdd403348?w=600&h=600&fit=crop",
+    image: "/products/medicube-pink.png",
   },
   {
     name: "Skincare",
     slug: "skincare",
-    image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=600&fit=crop",
+    image: "/products/fino-haircare.png",
   },
   {
     name: "Fashion",
     slug: "fashion",
-    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&h=600&fit=crop",
+    image: "/products/outfit-sage.png",
   },
   {
     name: "Accessories",
     slug: "accessories",
-    image: "https://images.unsplash.com/photo-1611085587911-99up051c4cb9?w=600&h=600&fit=crop",
+    image: "/products/accessories-jewelry.png",
   },
 ];
 
 const products = [
+  // ── Makeup ──────────────────────────────────────────────────────────
   {
-    name: "Rose Gold Lip Gloss",
-    slug: "rose-gold-lip-gloss",
-    description: "A luxurious, non-sticky lip gloss with a subtle rose gold shimmer. Infused with vitamin E and jojoba oil for all-day hydration and a plump, glossy finish.",
-    price: 24.99,
-    compareAtPrice: 32.0,
-    stock: 50,
+    name: "Silk Glow Liquid Blush (Blush Pink)",
+    slug: "silk-glow-liquid-blush",
+    description:
+      "A buildable, skin-melting liquid blush in the most flattering blush pink shade. Lightweight formula blends effortlessly for a natural flushed finish that lasts all day without creasing.",
+    price: 24.0,
+    compareAtPrice: null,
+    stock: 60,
     featured: true,
     categorySlug: "makeup",
-    images: ["https://images.unsplash.com/photo-1586495777744-44168379e309?w=600&h=800&fit=crop"],
+    images: ["/products/medicube-pink.png"],
   },
   {
-    name: "Blush Dream Palette",
-    slug: "blush-dream-palette",
-    description: "Twelve dreamy shades of matte and shimmer eyeshadows in soft pinks, roses, and champagnes. Perfect for creating romantic, everyday looks.",
-    price: 42.0,
-    compareAtPrice: 55.0,
-    stock: 30,
+    name: "Hydrating Lip Oil (Rose Gold Shimmer)",
+    slug: "hydrating-lip-oil-rose-gold",
+    description:
+      "A non-sticky, ultra-nourishing lip oil with a gorgeous rose gold shimmer. Infused with jojoba oil and vitamin E to plump and hydrate lips while giving them a glossy, glass-like finish.",
+    price: 18.0,
+    compareAtPrice: null,
+    stock: 80,
     featured: true,
     categorySlug: "makeup",
-    images: ["https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&h=800&fit=crop"],
+    images: ["/products/mediheal-collection.png"],
   },
   {
-    name: "Velvet Matte Lipstick",
-    slug: "velvet-matte-lipstick",
-    description: "Long-wearing velvet matte lipstick in our signature dusty rose shade. Creamy formula that glides on smoothly without drying.",
-    price: 28.0,
+    name: "Velvet Matte Setting Powder",
+    slug: "velvet-matte-setting-powder",
+    description:
+      "An ultra-fine, translucent setting powder that blurs pores, controls shine, and locks your makeup in place for up to 16 hours. The silky velvet formula feels weightless on the skin.",
+    price: 32.0,
     compareAtPrice: null,
     stock: 45,
     featured: false,
     categorySlug: "makeup",
-    images: ["https://images.unsplash.com/photo-1586495777744-44168379e309?w=600&h=800&fit=crop"],
+    images: ["/products/korean-skincare.png"],
   },
+
+  // ── Skincare ─────────────────────────────────────────────────────────
   {
-    name: "Glow Serum",
-    slug: "glow-serum",
-    description: "A lightweight vitamin C serum that brightens and evens skin tone. Leaves your skin radiant with a natural, dewy glow.",
-    price: 38.0,
-    compareAtPrice: 48.0,
-    stock: 60,
+    name: "Glow Serum (10% Niacinamide + Hyaluronic Acid)",
+    slug: "glow-serum-niacinamide",
+    description:
+      "A powerhouse brightening serum combining 10% niacinamide to visibly reduce pores and even skin tone, with three forms of hyaluronic acid for deep, long-lasting hydration. Skin looks plump and luminous from the first use.",
+    price: 28.0,
+    compareAtPrice: null,
+    stock: 70,
     featured: true,
     categorySlug: "skincare",
-    images: ["https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=800&fit=crop"],
+    images: ["/products/medicube-pink.png"],
   },
   {
-    name: "Rose Water Toner",
-    slug: "rose-water-toner",
-    description: "Gentle rose water toner that refreshes and balances your skin. Made with pure Bulgarian rose extract.",
+    name: "Whipped Ceramide Cream (Barrier Support)",
+    slug: "whipped-ceramide-cream",
+    description:
+      "A rich yet lightweight whipped moisturiser packed with ceramides, peptides, and squalane to repair and strengthen your skin barrier. Soothes redness, locks in moisture, and leaves skin feeling velvety soft.",
+    price: 35.0,
+    compareAtPrice: null,
+    stock: 55,
+    featured: true,
+    categorySlug: "skincare",
+    images: ["/products/fino-haircare.png"],
+  },
+  {
+    name: "Gentle Centella Cleansing Foam",
+    slug: "gentle-centella-cleansing-foam",
+    description:
+      "A calming, pH-balanced cleansing foam enriched with centella asiatica to soothe sensitive and reactive skin. Gently removes impurities and makeup without stripping the skin's natural moisture.",
     price: 22.0,
     compareAtPrice: null,
-    stock: 80,
+    stock: 90,
     featured: false,
     categorySlug: "skincare",
-    images: ["https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=600&h=800&fit=crop"],
+    images: ["/products/korean-skincare.png"],
+  },
+
+  // ── Fashion ──────────────────────────────────────────────────────────
+  {
+    name: "Pastel Pink Oversized Knit Sweater",
+    slug: "pastel-pink-oversized-knit-sweater",
+    description:
+      "Cosy meets chic in this dreamy pastel pink oversized knit sweater. Crafted from soft premium yarn with a relaxed, boxy silhouette — perfect for layering on cool days or wearing slouchy with your favourite jeans.",
+    price: 45.0,
+    compareAtPrice: null,
+    stock: 30,
+    featured: true,
+    categorySlug: "fashion",
+    images: ["/products/outfit-black.png"],
   },
   {
-    name: "Silk Sleep Mask",
-    slug: "silk-sleep-mask",
-    description: "Pure mulberry silk sleep mask in blush pink. Blocks light for restful beauty sleep while being gentle on skin and hair.",
-    price: 35.0,
-    compareAtPrice: 45.0,
+    name: "Satin Slip Dress (Rose Gold)",
+    slug: "satin-slip-dress-rose-gold",
+    description:
+      "An effortlessly elegant satin slip dress in a warm rose gold tone. The fluid, bias-cut silhouette skims the body beautifully — wear it alone for a night out or layer with a knit for an understated everyday look.",
+    price: 58.0,
+    compareAtPrice: null,
     stock: 25,
     featured: true,
-    categorySlug: "skincare",
-    images: ["https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600&h=800&fit=crop"],
-  },
-  {
-    name: "Floral Midi Dress",
-    slug: "floral-midi-dress",
-    description: "Elegant floral midi dress in soft pastel tones. Flowy silhouette with a cinched waist — perfect for brunch dates and garden parties.",
-    price: 89.0,
-    compareAtPrice: 120.0,
-    stock: 15,
-    featured: true,
     categorySlug: "fashion",
-    images: ["https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&h=800&fit=crop"],
+    images: ["/products/outfit-sage.png"],
   },
   {
-    name: "Cashmere Cardigan",
-    slug: "cashmere-cardigan",
-    description: "Luxuriously soft cashmere cardigan in blush pink. A wardrobe staple that pairs beautifully with everything.",
-    price: 125.0,
+    name: "Linen Button-Down Shirt (Cream White)",
+    slug: "linen-button-down-shirt-cream",
+    description:
+      "A breezy, relaxed-fit linen button-down shirt in a soft cream white. Naturally breathable and lightweight — the perfect warm-weather staple that transitions seamlessly from beach to brunch.",
+    price: 39.0,
     compareAtPrice: null,
-    stock: 20,
-    featured: false,
-    categorySlug: "fashion",
-    images: ["https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&h=800&fit=crop"],
-  },
-  {
-    name: "Pearl Drop Earrings",
-    slug: "pearl-drop-earrings",
-    description: "Delicate freshwater pearl drop earrings with rose gold hooks. Timeless elegance for any occasion.",
-    price: 45.0,
-    compareAtPrice: 60.0,
     stock: 40,
-    featured: true,
-    categorySlug: "accessories",
-    images: ["https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&h=800&fit=crop"],
-  },
-  {
-    name: "Quilted Crossbody Bag",
-    slug: "quilted-crossbody-bag",
-    description: "Chic quilted crossbody bag in soft pink with gold chain strap. Compact yet spacious enough for daily essentials.",
-    price: 78.0,
-    compareAtPrice: 98.0,
-    stock: 18,
-    featured: true,
-    categorySlug: "accessories",
-    images: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=800&fit=crop"],
-  },
-  {
-    name: "Silk Scarf",
-    slug: "silk-scarf",
-    description: "Hand-printed silk scarf featuring delicate cherry blossom motifs. Wear it in your hair, around your neck, or on your bag.",
-    price: 55.0,
-    compareAtPrice: null,
-    stock: 35,
     featured: false,
-    categorySlug: "accessories",
-    images: ["https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=600&h=800&fit=crop"],
-  },
-  {
-    name: "Hydrating Face Mask Set",
-    slug: "hydrating-face-mask-set",
-    description: "Set of 5 sheet masks infused with hyaluronic acid and rose extract. Instant hydration boost for tired skin.",
-    price: 18.0,
-    compareAtPrice: 25.0,
-    stock: 100,
-    featured: false,
-    categorySlug: "skincare",
-    images: ["https://images.unsplash.com/photo-1570194065650-d99fb4b31108?w=600&h=800&fit=crop"],
+    categorySlug: "fashion",
+    images: ["/products/outfit-black.png"],
   },
 ];
 
@@ -215,9 +196,59 @@ async function main() {
     });
   }
 
-  console.log("Seed completed!");
-  console.log("Admin: admin@bloomboutique.com / admin123");
-  console.log("Demo:  demo@bloomboutique.com / demo1234");
+  // ── Accessories ──────────────────────────────────────────────────────
+  const accessoryProducts = [
+    {
+      name: "Pearl & Gold Jewellery Set",
+      slug: "pearl-gold-jewellery-set",
+      description:
+        "A delicate set featuring freshwater pearl drop earrings, a gold bow pendant necklace, a pearl hair clip, and a thin heart-charm bracelet. Each piece is crafted in 18k gold-plated brass for a timeless, feminine look.",
+      price: 42.0,
+      compareAtPrice: 58.0,
+      stock: 35,
+      featured: true,
+      categorySlug: "accessories",
+      images: ["/products/accessories-jewelry.png"],
+    },
+    {
+      name: "Quilted Pink Chain Bag",
+      slug: "quilted-pink-chain-bag",
+      description:
+        "A chic mini quilted crossbody bag in the softest blush pink with a gold chain strap and twist-lock clasp. Compact enough for essentials yet styled to elevate any outfit — from casual daywear to evening looks.",
+      price: 68.0,
+      compareAtPrice: 85.0,
+      stock: 20,
+      featured: true,
+      categorySlug: "accessories",
+      images: ["/products/accessories-bag.png"],
+    },
+    {
+      name: "Satin Bow Hair Accessory Set",
+      slug: "satin-bow-hair-accessory-set",
+      description:
+        "A dreamy set of hair accessories including blush pink and cream satin scrunchies, pearl-studded snap clips, a satin bow clip, and a pearl headband. The perfect finishing touch for soft, romantic hairstyles.",
+      price: 24.0,
+      compareAtPrice: null,
+      stock: 50,
+      featured: true,
+      categorySlug: "accessories",
+      images: ["/products/accessories-hair.png"],
+    },
+  ];
+
+  for (const product of accessoryProducts) {
+    const { categorySlug, ...data } = product;
+    await prisma.product.upsert({
+      where: { slug: data.slug },
+      update: { ...data, categoryId: categoryMap[categorySlug] },
+      create: { ...data, categoryId: categoryMap[categorySlug] },
+    });
+  }
+
+  console.log("\n✅ Seed completed!");
+  console.log("   Products seeded: 12 (3 Makeup · 3 Skincare · 3 Fashion · 3 Accessories)");
+  console.log("   Admin: admin@bloomboutique.com / admin123");
+  console.log("   Demo:  demo@bloomboutique.com / demo1234");
 }
 
 main()

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Heart, ShoppingBag, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/utils";
 import { useCartStore } from "@/store/cart-store";
@@ -29,6 +30,7 @@ export function ProductCard({
   image,
   category,
 }: ProductCardProps) {
+  const [imgError, setImgError] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
   const { toggle, has } = useWishlistStore();
   const isWishlisted = has(id);
@@ -46,13 +48,20 @@ export function ProductCard({
         className="group card-hover overflow-hidden rounded-2xl border border-border bg-card"
       >
         <div className="relative aspect-[3/4] overflow-hidden bg-muted">
-          <Image
-            src={image}
-            alt={name}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 768px) 50vw, 25vw"
-          />
+          {imgError ? (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gradient-blush opacity-60">
+              <Sparkles className="h-8 w-8 text-white" />
+            </div>
+          ) : (
+            <Image
+              src={image}
+              alt={name}
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              sizes="(max-width: 768px) 50vw, 25vw"
+              onError={() => setImgError(true)}
+            />
+          )}
           {category && (
             <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 font-accent text-xs capitalize text-muted-foreground backdrop-blur-sm">
               {category}
