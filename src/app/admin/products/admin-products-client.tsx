@@ -72,7 +72,7 @@ export function AdminProductsClient({
 
   const handleStock = async (id: string, delta: number, name: string) => {
     const result = await updateStock(id, delta);
-    if (result?.success) {
+    if (result && "stock" in result) {
       toast.success(`Stock updated`, { description: `${name}: ${result.stock} units` });
       window.location.reload();
     }
