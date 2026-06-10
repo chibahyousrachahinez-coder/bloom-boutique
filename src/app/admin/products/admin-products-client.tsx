@@ -4,10 +4,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { formatPrice } from "@/lib/utils";
-import { createProduct, updateProduct, deleteProduct } from "@/actions/product-actions";
+import { createProduct, updateProduct, deleteProduct, updateStock } from "@/actions/product-actions";
 import { UploadButton } from "@/lib/uploadthing";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Minus } from "lucide-react";
+import { toast } from "sonner";
 
 type Product = {
   id: string;
@@ -64,6 +66,14 @@ export function AdminProductsClient({
   const handleDelete = async (id: string) => {
     if (confirm("Delete this product?")) {
       await deleteProduct(id);
+      window.location.reload();
+    }
+  };
+
+  const handleStock = async (id: string, delta: number, name: string) => {
+    const result = await updateStock(id, delta);
+    if (result?.success) {
+      toast.success(`Stock updated`, { description: `${name}: ${result.stock} units` });
       window.location.reload();
     }
   };
@@ -134,30 +144,47 @@ export function AdminProductsClient({
         </form>
       )}
 
-      <div className="mt-8 overflow-x-auto">
+      <div className="mt-8 overflow-x-auto rounded-2xl border border-border">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border text-left">
-              <th className="pb-3 pr-4">Name</th>
-              <th className="pb-3 pr-4">Category</th>
-              <th className="pb-3 pr-4">Price</th>
-              <th className="pb-3 pr-4">Stock</th>
-              <th className="pb-3">Actions</th>
+            <tr className="border-b border-border bg-secondary/30 text-left">
+              <th className="px-4 py-3">Name</th>
+              <th className="px-4 py-3">Category</th>
+              <th className="px-4 py-3">Price</th>
+              <th className="px-4 py-3">Stock</th>
+              <th className="px-4 py-3">Actions</th>
             </tr>
           </thead>
           <tbody>
             {products.map((product) => (
-              <tr key={product.id} className="border-b border-border/50">
-                <td className="py-3 pr-4 font-medium">{product.name}</td>
-                <td className="py-3 pr-4 text-muted-foreground">{product.category.name}</td>
-                <td className="py-3 pr-4">{formatPrice(product.price)}</td>
-                <td className="py-3 pr-4">{product.stock}</td>
-                <td className="py-3">
+              <tr key={product.id} className="border-b border-border/50 hover:bg-secondary/20 transition-colors">
+                <td className="px-4 py-3 font-medium">
+                  {product.name}
+                  {product.featured && <Badge variant="secondary" className="ml-2 text-[10px]">Featured</Badge>}
+                </td>
+                <td className="px-4 py-3 text-muted-foreground">{product.category.name}</td>
+                <td className="px-4 py-3 font-semibold text-blush-dark">{formatPrice(product.price)}</td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => handleStock(product.id, -1, product.name)}>
+                      <Minus className="h-3 w-3" />
+                    </Button>
+                    <span className={`w-8 text-center font-semibold ${product.stock <= 5 ? "text-red-500" : ""}`}>
+                      {product.stock}
+                    </span>
+                    <Button variant="outline" size="icon" className="h-6 w-6" onClick={() => handleStock(product.id, 1, product.name)}>
+                      <Plus className="h-3 w-3" />
+                    </Button>
+                    {product.stock === 0 && <Badge variant="destructive" className="text-[10px]">Out of stock</Badge>}
+                    {product.stock > 0 && product.stock <= 5 && <Badge className="text-[10px] bg-orange-100 text-orange-700">Low</Badge>}
+                  </div>
+                </td>
+                <td className="px-4 py-3">
                   <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" onClick={() => handleEdit(product)}>
+                    <Button variant="ghost" size="icon" onClick={() => handleEdit(product)} title="Edit">
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(product.id)}>
+                    <Button variant="ghost" size="icon" onClick={() => handleDelete(product.id)} title="Delete">
                       <Trash2 className="h-4 w-4 text-red-500" />
                     </Button>
                   </div>

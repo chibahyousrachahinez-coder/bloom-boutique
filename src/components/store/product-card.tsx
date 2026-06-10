@@ -10,6 +10,7 @@ import { formatPrice } from "@/lib/utils";
 import { useCartStore } from "@/store/cart-store";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { trackEvent } from "@/lib/analytics";
+import { toast } from "sonner";
 
 type ProductCardProps = {
   id: string;
@@ -39,6 +40,11 @@ export function ProductCard({
     e.preventDefault();
     addItem({ id, name, slug, price, image });
     trackEvent("add_to_cart", { currency: "USD", value: price, items: name });
+    toast.success(`Added to bag!`, {
+      description: name,
+      duration: 2500,
+      action: { label: "View Bag", onClick: () => window.location.href = "/cart" },
+    });
   };
 
   return (

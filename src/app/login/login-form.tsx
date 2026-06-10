@@ -9,11 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { loginUser } from "@/actions/auth-actions";
+import { CheckCircle } from "lucide-react";
 
 export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") ?? "/";
+  const registered = searchParams.get("registered") === "true";
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -41,7 +43,14 @@ export default function LoginForm() {
             Sign in to your Bloom Boutique account
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+          {registered && (
+            <div className="mt-4 flex items-center gap-2 rounded-xl bg-green-50 border border-green-200 px-4 py-3">
+              <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
+              <p className="text-sm text-green-700">Account created successfully! Please sign in.</p>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <Label htmlFor="email">Email</Label>
               <Input id="email" name="email" type="email" required className="mt-1.5" />

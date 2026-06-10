@@ -11,6 +11,7 @@ import { useCartStore } from "@/store/cart-store";
 import { useWishlistStore } from "@/store/wishlist-store";
 import { trackEvent } from "@/lib/analytics";
 import { addReview } from "@/actions/auth-actions";
+import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 type ProductDetailProps = {
   product: {
@@ -68,6 +69,11 @@ export function ProductDetail({ product }: ProductDetailProps) {
       currency: "USD",
       value: product.price * quantity,
       items: product.name,
+    });
+    toast.success(`Added to bag!`, {
+      description: `${product.name} × ${quantity}`,
+      duration: 2500,
+      action: { label: "View Bag", onClick: () => window.location.href = "/cart" },
     });
   };
 

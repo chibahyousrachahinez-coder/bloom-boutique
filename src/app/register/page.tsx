@@ -8,11 +8,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ScrollReveal } from "@/components/animations/scroll-reveal";
 import { registerUser } from "@/actions/auth-actions";
+import { CheckCircle } from "lucide-react";
 
 export default function RegisterPage() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -24,8 +26,8 @@ export default function RegisterPage() {
       setError(result.error);
       setLoading(false);
     } else {
-      router.push("/");
-      router.refresh();
+      setSuccess(true);
+      setTimeout(() => router.push("/login?registered=true"), 1500);
     }
   };
 
@@ -38,31 +40,41 @@ export default function RegisterPage() {
             Create your Bloom Boutique account
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-            <div>
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" name="name" required className="mt-1.5" />
+          {success ? (
+            <div className="mt-8 flex flex-col items-center gap-3 text-center">
+              <CheckCircle className="h-12 w-12 text-green-500" />
+              <p className="font-accent font-semibold text-green-700">Account created!</p>
+              <p className="text-sm text-muted-foreground">Redirecting you to sign in...</p>
             </div>
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" required className="mt-1.5" />
-            </div>
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" required minLength={6} className="mt-1.5" />
-            </div>
-            {error && <p className="text-sm text-red-500">{error}</p>}
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Creating account..." : "Create Account"}
-            </Button>
-          </form>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+              <div>
+                <Label htmlFor="name">Name</Label>
+                <Input id="name" name="name" required className="mt-1.5" />
+              </div>
+              <div>
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" name="email" type="email" required className="mt-1.5" />
+              </div>
+              <div>
+                <Label htmlFor="password">Password</Label>
+                <Input id="password" name="password" type="password" required minLength={6} className="mt-1.5" />
+              </div>
+              {error && <p className="text-sm text-red-500">{error}</p>}
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? "Creating account..." : "Create Account"}
+              </Button>
+            </form>
+          )}
 
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            Already have an account?{" "}
-            <Link href="/login" className="text-blush-dark hover:underline">
-              Sign in
-            </Link>
-          </p>
+          {!success && (
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              Already have an account?{" "}
+              <Link href="/login" className="text-blush-dark hover:underline">
+                Sign in
+              </Link>
+            </p>
+          )}
         </div>
       </ScrollReveal>
     </div>

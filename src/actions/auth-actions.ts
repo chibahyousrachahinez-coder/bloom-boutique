@@ -2,7 +2,6 @@
 
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { signIn } from "@/lib/auth";
 import { AuthError } from "next-auth";
 
 export async function registerUser(formData: FormData) {
@@ -29,12 +28,7 @@ export async function registerUser(formData: FormData) {
     data: { name, email, password: hashedPassword },
   });
 
-  try {
-    await signIn("credentials", { email, password, redirect: false });
-    return { success: true };
-  } catch {
-    return { error: "Account created but sign in failed" };
-  }
+  return { success: true };
 }
 
 export async function loginUser(formData: FormData) {

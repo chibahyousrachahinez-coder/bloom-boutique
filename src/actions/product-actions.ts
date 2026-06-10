@@ -98,3 +98,16 @@ export async function getAdminProducts() {
 export async function getAdminCategories() {
   return prisma.category.findMany({ orderBy: { name: "asc" } });
 }
+
+export async function updateStock(productId: string, delta: number) {
+  const session = await auth();
+  if (session?.user?.role !== "ADMIN") return { error: "Unauthorized" };
+
+  const product = await prisma.product.findUnique({ where: { id: productId } });
+  if (!product) return { error: "Not found" };
+
+  const newStock = Math.max(0, product.stock + delta);
+  await prisma.product.update({ where: { id: productId }, data: { stock: newStock } });
+  revalidatePath("/admin/products");
+  return { success: true, stock: newStock };
+}

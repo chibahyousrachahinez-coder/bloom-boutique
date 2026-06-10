@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { SessionProvider } from "next-auth/react";
+import { Toaster } from "sonner";
 import { SplashScreen } from "@/components/animations/splash-screen";
 import { SmoothScroll } from "@/components/animations/smooth-scroll";
 import { Navbar } from "@/components/store/navbar";
@@ -19,6 +20,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <main className="flex-1">{children}</main>
         <Footer />
       </SmoothScroll>
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          style: { fontFamily: "var(--font-quicksand)" },
+        }}
+      />
     </SessionProvider>
   );
 }
